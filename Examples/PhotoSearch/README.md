@@ -32,12 +32,12 @@ The Simulator's library holds Apple's six sample photos, enough to see a search 
 COCO, 778 MB, from any folder outside the repository:
 
 ```sh
-curl -LO http://images.cocodataset.org/zips/val2017.zip
+curl -LO https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip
 unzip -q val2017.zip
 find val2017 -name '*.jpg' | head -500 | xargs xcrun simctl addmedia booted
 ```
 
-Drop `head -500` for all 5,000. Which objects each photo holds is in `instances_val2017.json`, in [`annotations_trainval2017.zip`](http://images.cocodataset.org/annotations/annotations_trainval2017.zip).
+Drop `head -500` for all 5,000. Which objects each photo holds is in `instances_val2017.json`, in [`annotations_trainval2017.zip`](https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip).
 
 Unsplash Lite, about 700 MB of tables with links to the photos; this fetches the first 2,000 at 1,024 px:
 
